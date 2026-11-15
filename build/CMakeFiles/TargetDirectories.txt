@@ -1,0 +1,3 @@
+/home/arash/Intel_IAA_DBMS/build/CMakeFiles/scan_bench_exec.dir
+/home/arash/Intel_IAA_DBMS/build/CMakeFiles/edit_cache.dir
+/home/arash/Intel_IAA_DBMS/build/CMakeFiles/rebuild_cache.dir
