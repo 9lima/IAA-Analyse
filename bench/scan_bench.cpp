@@ -1,5 +1,5 @@
 #include <iostream>
-
+#include <algorithm>
 
 #include "scan.hpp"
 #include "utils.hpp"
@@ -12,41 +12,60 @@ int main(int argc, char** argv) {
     if (parse_execution_path(argc, argv, &execution_path) != 0) return -1;
 
     // std::vector<uint32_t> source_sizes = {128 * 1024 * 1024};
-    std::vector<uint32_t> source_sizes = {25};
-
-    // std::vector<uint32_t> source_sizes = {128 * 1024 * 1024, 256 * 1024 * 1024, 512 * 1024 * 1024, 1 * 1024 * 1024 * 1024};
-    std::vector<int> thread = {1, 2};
-    // std::vector<int> thread = {1, 2, 4, 8, 16, 32, 64, 96};
+    std::vector<uint32_t> source_sizes = {128 * 1024 * 1024, 256 * 1024 * 1024, 512 * 1024 * 1024, 1 * 1024 * 1024 * 1024};
+    // std::vector<int> thread = {1, 2};
+    std::vector<int> thread = {1, 2, 4, 8, 16, 32, 64, 96};
     
     for (uint32_t size : source_sizes) {
         for (size_t num_threads: thread) {
 
-            using DataType = uint16_t;
+            using DataType = uint8_t;
             std::vector<DataType> source_array = generate_random<DataType>(&size);
             print_source_size(size, sizeof(DataType));
             std::cout << "\nThreads: " << num_threads << "\n";
-            std::vector<uint32_t> dst_array;
-            std::vector<uint32_t> dst_array2;
+            std::vector<uint32_t> dst_array_cpu;
+            std::vector<uint32_t> dst_array_qpl;
 
-            // const uint32_t CPU_result = cpu_multithreaded<DataType>(&size, &num_threads, source_array.data(), dst_array);
-            const uint32_t QPL_result = qpl_multithreaded<DataType>(execution_path, source_array.data(), &size, &num_threads, dst_array2);
+            cpu_multithreaded<DataType>(&size, &num_threads, source_array.data(), dst_array_cpu);
+            qpl_multithreaded<DataType>(execution_path, source_array.data(), &size, &num_threads, dst_array_qpl);
+
+            bool identical = false;
+            std::sort(dst_array_cpu.begin(), dst_array_cpu.end());
+            std::sort(dst_array_qpl.begin(), dst_array_qpl.end());
+            if (dst_array_cpu.size() == dst_array_qpl.size()) identical = (dst_array_cpu == dst_array_qpl);
+            std::cout << (identical
+                ? "Results are identical\n"
+                : "Results are DIFFERENT!\n")
+                << std::string(30, '-') << '\n';
+        
 
 
-            std::cout << "Source: ";
-            for (const auto& x : source_array) {
-                std::cout << +x << " ";
-            }
 
-            std::cout << "\nDestination: ";
-            for (const auto& x : dst_array) {
-                std::cout << +x << " ";
-            }
-            std::cout << "\nQPL Destination: ";
-            for (const auto& x : dst_array2) {
-                std::cout << +x << " ";
-            }
 
-            std::cout << "\n-----------------------------\n";
+
+            // {size_t count = 0;
+            // std::cout << "Source: ";
+            // for (const auto& x : source_array) {
+
+            //     std::cout << +x << " ";
+            //     if (count++ == 256) break;
+            // }}
+            // {size_t count = 0;
+            // std::cout << "\nDestination CPU: ";
+            // for (const auto& x : dst_array_cpu) {
+
+            //     if (count++ == 256) break;
+            //     std::cout << +x << " ";
+            // }}
+            // {size_t count = 0;
+            // std::cout << "\nDestination QPL: ";
+            // for (const auto& x : dst_array_qpl) {
+                
+            //     if (count++ == 400) break;
+            //     std::cout << +x << " ";
+            // }}
+
+            
         }
     }
     return 0;

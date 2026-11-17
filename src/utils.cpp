@@ -5,7 +5,6 @@
 #include "utils.hpp"
 
 
-
 int parse_execution_path(int argc, char** argv, qpl_path_t* path_ptr) {
     if (argc < 2) {
         printf("Usage: %s [-H (hardware)] [-S (software)] [-A (auto)]\n", argv[0]);

@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/arash/Intel_IAA_DBMS/include
 
-CXX_FLAGS = -O3 -DNDEBUG -std=c++23 -O3
+CXX_FLAGS = -O3 -DNDEBUG -std=c++23 -g -O0 -O3
 
