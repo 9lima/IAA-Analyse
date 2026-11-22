@@ -118,6 +118,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named scan_exec
+
+# Build rule for target.
+scan_exec: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 scan_exec
+.PHONY : scan_exec
+
+# fast build rule for target.
+scan_exec/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/build
+.PHONY : scan_exec/fast
+
+#=============================================================================
 # Target rules for targets named scan_bench_exec
 
 # Build rule for target.
@@ -129,6 +142,30 @@ scan_bench_exec: cmake_check_build_system
 scan_bench_exec/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/build
 .PHONY : scan_bench_exec/fast
+
+bench/scan.o: bench/scan.cpp.o
+.PHONY : bench/scan.o
+
+# target to build an object file
+bench/scan.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/bench/scan.cpp.o
+.PHONY : bench/scan.cpp.o
+
+bench/scan.i: bench/scan.cpp.i
+.PHONY : bench/scan.i
+
+# target to preprocess a source file
+bench/scan.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/bench/scan.cpp.i
+.PHONY : bench/scan.cpp.i
+
+bench/scan.s: bench/scan.cpp.s
+.PHONY : bench/scan.s
+
+# target to generate assembly for a file
+bench/scan.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/bench/scan.cpp.s
+.PHONY : bench/scan.cpp.s
 
 bench/scan_bench.o: bench/scan_bench.cpp.o
 .PHONY : bench/scan_bench.o
@@ -159,6 +196,7 @@ src/scan.o: src/scan.cpp.o
 
 # target to build an object file
 src/scan.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/scan.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o
 .PHONY : src/scan.cpp.o
 
@@ -167,6 +205,7 @@ src/scan.i: src/scan.cpp.i
 
 # target to preprocess a source file
 src/scan.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/scan.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/scan.cpp.i
 .PHONY : src/scan.cpp.i
 
@@ -175,6 +214,7 @@ src/scan.s: src/scan.cpp.s
 
 # target to generate assembly for a file
 src/scan.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/scan.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/scan.cpp.s
 .PHONY : src/scan.cpp.s
 
@@ -183,6 +223,7 @@ src/utils.o: src/utils.cpp.o
 
 # target to build an object file
 src/utils.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/utils.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o
 .PHONY : src/utils.cpp.o
 
@@ -191,6 +232,7 @@ src/utils.i: src/utils.cpp.i
 
 # target to preprocess a source file
 src/utils.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/utils.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/utils.cpp.i
 .PHONY : src/utils.cpp.i
 
@@ -199,6 +241,7 @@ src/utils.s: src/utils.cpp.s
 
 # target to generate assembly for a file
 src/utils.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/src/utils.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_bench_exec.dir/build.make CMakeFiles/scan_bench_exec.dir/src/utils.cpp.s
 .PHONY : src/utils.cpp.s
 
@@ -211,6 +254,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... scan_bench_exec"
+	@echo "... scan_exec"
+	@echo "... bench/scan.o"
+	@echo "... bench/scan.i"
+	@echo "... bench/scan.s"
 	@echo "... bench/scan_bench.o"
 	@echo "... bench/scan_bench.i"
 	@echo "... bench/scan_bench.s"

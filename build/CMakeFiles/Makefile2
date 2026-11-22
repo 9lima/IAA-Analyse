@@ -63,6 +63,7 @@ CMAKE_BINARY_DIR = /home/arash/Intel_IAA_DBMS/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/scan_exec.dir/all
 all: CMakeFiles/scan_bench_exec.dir/all
 .PHONY : all
 
@@ -71,8 +72,35 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/scan_exec.dir/clean
 clean: CMakeFiles/scan_bench_exec.dir/clean
 .PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/scan_exec.dir
+
+# All Build rule for target.
+CMakeFiles/scan_exec.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=5,6,7,8 "Built target scan_exec"
+.PHONY : CMakeFiles/scan_exec.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/scan_exec.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/arash/Intel_IAA_DBMS/build/CMakeFiles 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/scan_exec.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/arash/Intel_IAA_DBMS/build/CMakeFiles 0
+.PHONY : CMakeFiles/scan_exec.dir/rule
+
+# Convenience name for target.
+scan_exec: CMakeFiles/scan_exec.dir/rule
+.PHONY : scan_exec
+
+# clean rule for target.
+CMakeFiles/scan_exec.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scan_exec.dir/build.make CMakeFiles/scan_exec.dir/clean
+.PHONY : CMakeFiles/scan_exec.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/scan_bench_exec.dir

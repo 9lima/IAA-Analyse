@@ -11,8 +11,8 @@ int main(int argc, char** argv) {
     qpl_path_t execution_path;
     if (parse_execution_path(argc, argv, &execution_path) != 0) return -1;
 
-    // std::vector<uint32_t> source_sizes = {128 * 1024 * 1024};
-    std::vector<uint32_t> source_sizes = {128 * 1024 * 1024, 256 * 1024 * 1024, 512 * 1024 * 1024, 1 * 1024 * 1024 * 1024};
+    std::vector<uint32_t> source_sizes = {25};
+    // std::vector<uint32_t> source_sizes = {128 * 1024 * 1024, 256 * 1024 * 1024, 512 * 1024 * 1024, (1 * 1024 * 1024 * 1024)-2};
     // std::vector<int> thread = {1, 2};
     std::vector<int> thread = {1, 2, 4, 8, 16, 32, 64, 96};
     
@@ -26,8 +26,8 @@ int main(int argc, char** argv) {
             std::vector<uint32_t> dst_array_cpu;
             std::vector<uint32_t> dst_array_qpl;
 
-            cpu_multithreaded<DataType>(&size, &num_threads, source_array.data(), dst_array_cpu);
-            qpl_multithreaded<DataType>(execution_path, source_array.data(), &size, &num_threads, dst_array_qpl);
+            cpu_multithreaded<DataType>(size, num_threads, source_array.data(), dst_array_cpu);
+            qpl_multithreaded<DataType>(execution_path, source_array.data(), size, num_threads, dst_array_qpl);
 
             bool identical = false;
             std::sort(dst_array_cpu.begin(), dst_array_cpu.end());
@@ -41,31 +41,35 @@ int main(int argc, char** argv) {
 
 
 
+            {
+            size_t count = 0;
+            std::cout << "Source: ";
 
+            for (const auto& x : source_array) {
+                if (count++ == 30) break;
+                std::cout << +x << " ";
+            }
+            }
 
-            // {size_t count = 0;
-            // std::cout << "Source: ";
-            // for (const auto& x : source_array) {
+            {
+            size_t count = 0;
+            std::cout << "\nDestination CPU: ";
 
-            //     std::cout << +x << " ";
-            //     if (count++ == 256) break;
-            // }}
-            // {size_t count = 0;
-            // std::cout << "\nDestination CPU: ";
-            // for (const auto& x : dst_array_cpu) {
+            for (const auto& x : dst_array_cpu) {
+                if (count++ == 30) break;
+                std::cout << +x << " ";
+            }
+            }
 
-            //     if (count++ == 256) break;
-            //     std::cout << +x << " ";
-            // }}
-            // {size_t count = 0;
-            // std::cout << "\nDestination QPL: ";
-            // for (const auto& x : dst_array_qpl) {
-                
-            //     if (count++ == 400) break;
-            //     std::cout << +x << " ";
-            // }}
+            {
+            size_t count = 0;
+            std::cout << "\nDestination QPL: ";
 
-            
+            for (const auto& x : dst_array_qpl) {
+                if (count++ == 30) break;
+                std::cout << +x << " ";
+            }
+            }
         }
     }
     return 0;
