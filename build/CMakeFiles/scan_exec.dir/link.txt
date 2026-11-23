@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/scan_exec.dir/bench/scan.cpp.o CMakeFiles/scan_exec.dir/src/scan.cpp.o CMakeFiles/scan_exec.dir/src/utils.cpp.o -o scan_exec  /usr/local/lib/libqpl.a -ldl 

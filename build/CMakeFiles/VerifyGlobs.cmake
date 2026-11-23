@@ -5,7 +5,7 @@ cmake_policy(SET CMP0009 NEW)
 # BENCH_FILES at CMakeLists.txt:28 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/arash/Intel_IAA_DBMS/bench/*.cpp")
 set(OLD_GLOB
-  "/home/arash/Intel_IAA_DBMS/bench/scan.cpp"
+  "/home/arash/Intel_IAA_DBMS/bench/scan____.cpp"
   "/home/arash/Intel_IAA_DBMS/bench/scan_bench.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")

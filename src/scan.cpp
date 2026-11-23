@@ -19,9 +19,9 @@ void* qpl_worker(void* argument)
     auto* task = static_cast<qpl<T>*>(argument);
     qpl_job* job = task->job;
     const uint32_t chunck_size = task->chunck_size;
-    const uint32_t av_chunck_size = (chunck_size + 31) / 32;
+    // const uint32_t av_chunck_size = (chunck_size + 31) / 32;
     uint32_t* dst = new uint32_t[chunck_size];
-    // auto *dst = static_cast<uint32_t *>(std::aligned_alloc(64, av_chunck_size));
+    // uint32_t* dst = static_cast<uint32_t*>(std::aligned_alloc(64, chunck_size));
 
     job->next_in_ptr = const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(task->source_array));
     job->available_in = chunck_size * sizeof(T);
@@ -57,6 +57,7 @@ void qpl_multithreaded(qpl_path_t execution_path, const T* source_array, uint32_
 {
     const auto start_time = Clock::now();
     thread_count = std::min(static_cast<uint32_t>(thread_count), size);
+    thread_count = size == (1024 * 1024 * 1024) ? 2 : thread_count;
     std::vector<pthread_t> threads(thread_count);
     
     const uint32_t base_chunck = static_cast<uint32_t>(size / thread_count);

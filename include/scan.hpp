@@ -46,7 +46,7 @@ struct qpl
         job->op             = qpl_op_scan_eq;
         job->param_low      = VALUE_TO_FIND;
         job->out_bit_width  = qpl_ow_32;
-        // job->numa_id        = QPL_DEVICE_NUMA_ID_ANY;
+        job->numa_id        = QPL_DEVICE_NUMA_ID_ANY;
         // job->flags          = QPL_FLAG_OUT_BE;
 
     }
