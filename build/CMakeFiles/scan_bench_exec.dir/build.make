@@ -83,10 +83,52 @@ CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/arash/Intel_IAA_DBMS/bench/scan_bench.cpp -o CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.s
 
+CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o: CMakeFiles/scan_bench_exec.dir/flags.make
+CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o: /home/arash/Intel_IAA_DBMS/src/QS.cpp
+CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o: CMakeFiles/scan_bench_exec.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o -MF CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o.d -o CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o -c /home/arash/Intel_IAA_DBMS/src/QS.cpp
+
+CMakeFiles/scan_bench_exec.dir/src/QS.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/scan_bench_exec.dir/src/QS.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/arash/Intel_IAA_DBMS/src/QS.cpp > CMakeFiles/scan_bench_exec.dir/src/QS.cpp.i
+
+CMakeFiles/scan_bench_exec.dir/src/QS.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/scan_bench_exec.dir/src/QS.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/arash/Intel_IAA_DBMS/src/QS.cpp -o CMakeFiles/scan_bench_exec.dir/src/QS.cpp.s
+
+CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o: CMakeFiles/scan_bench_exec.dir/flags.make
+CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o: /home/arash/Intel_IAA_DBMS/src/crc.cpp
+CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o: CMakeFiles/scan_bench_exec.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o -MF CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o.d -o CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o -c /home/arash/Intel_IAA_DBMS/src/crc.cpp
+
+CMakeFiles/scan_bench_exec.dir/src/crc.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/scan_bench_exec.dir/src/crc.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/arash/Intel_IAA_DBMS/src/crc.cpp > CMakeFiles/scan_bench_exec.dir/src/crc.cpp.i
+
+CMakeFiles/scan_bench_exec.dir/src/crc.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/scan_bench_exec.dir/src/crc.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/arash/Intel_IAA_DBMS/src/crc.cpp -o CMakeFiles/scan_bench_exec.dir/src/crc.cpp.s
+
+CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o: CMakeFiles/scan_bench_exec.dir/flags.make
+CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o: /home/arash/Intel_IAA_DBMS/src/radix_sort.cpp
+CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o: CMakeFiles/scan_bench_exec.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o -MF CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o.d -o CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o -c /home/arash/Intel_IAA_DBMS/src/radix_sort.cpp
+
+CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/arash/Intel_IAA_DBMS/src/radix_sort.cpp > CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.i
+
+CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/arash/Intel_IAA_DBMS/src/radix_sort.cpp -o CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.s
+
 CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o: CMakeFiles/scan_bench_exec.dir/flags.make
 CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o: /home/arash/Intel_IAA_DBMS/src/scan.cpp
 CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o: CMakeFiles/scan_bench_exec.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o -MF CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o.d -o CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o -c /home/arash/Intel_IAA_DBMS/src/scan.cpp
 
 CMakeFiles/scan_bench_exec.dir/src/scan.cpp.i: cmake_force
@@ -100,7 +142,7 @@ CMakeFiles/scan_bench_exec.dir/src/scan.cpp.s: cmake_force
 CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o: CMakeFiles/scan_bench_exec.dir/flags.make
 CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o: /home/arash/Intel_IAA_DBMS/src/utils.cpp
 CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o: CMakeFiles/scan_bench_exec.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o -MF CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o.d -o CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o -c /home/arash/Intel_IAA_DBMS/src/utils.cpp
 
 CMakeFiles/scan_bench_exec.dir/src/utils.cpp.i: cmake_force
@@ -114,6 +156,9 @@ CMakeFiles/scan_bench_exec.dir/src/utils.cpp.s: cmake_force
 # Object files for target scan_bench_exec
 scan_bench_exec_OBJECTS = \
 "CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.o" \
+"CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o" \
+"CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o" \
+"CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o" \
 "CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o" \
 "CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o"
 
@@ -121,12 +166,16 @@ scan_bench_exec_OBJECTS = \
 scan_bench_exec_EXTERNAL_OBJECTS =
 
 scan_bench_exec: CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.o
+scan_bench_exec: CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o
+scan_bench_exec: CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o
+scan_bench_exec: CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o
 scan_bench_exec: CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o
 scan_bench_exec: CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o
 scan_bench_exec: CMakeFiles/scan_bench_exec.dir/build.make
-scan_bench_exec: /usr/local/lib/libqpl.a
+scan_bench_exec: /home/arash/qpl-install/lib/libqpl.a
+scan_bench_exec: /usr/lib/libpqos.so
 scan_bench_exec: CMakeFiles/scan_bench_exec.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable scan_bench_exec"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/arash/Intel_IAA_DBMS/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable scan_bench_exec"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/scan_bench_exec.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

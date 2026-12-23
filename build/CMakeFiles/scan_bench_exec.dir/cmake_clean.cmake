@@ -1,6 +1,12 @@
 file(REMOVE_RECURSE
   "CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.o"
   "CMakeFiles/scan_bench_exec.dir/bench/scan_bench.cpp.o.d"
+  "CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o"
+  "CMakeFiles/scan_bench_exec.dir/src/QS.cpp.o.d"
+  "CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o"
+  "CMakeFiles/scan_bench_exec.dir/src/crc.cpp.o.d"
+  "CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o"
+  "CMakeFiles/scan_bench_exec.dir/src/radix_sort.cpp.o.d"
   "CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o"
   "CMakeFiles/scan_bench_exec.dir/src/scan.cpp.o.d"
   "CMakeFiles/scan_bench_exec.dir/src/utils.cpp.o"

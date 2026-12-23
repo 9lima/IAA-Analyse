@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.10)
 
 project(BenchmarkApp LANGUAGES CXX)
@@ -6,40 +5,34 @@ project(BenchmarkApp LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_BUILD_TYPE Debug)
-add_compile_options(-g -O0)
-set(CMAKE_BUILD_TYPE Release)
 
-# Compiler optimization
+set(CMAKE_BUILD_TYPE Release)
 add_compile_options($<$<CONFIG:Release>:-O3>)
 
 # Intel QPL
 find_package(QPL CONFIG REQUIRED)
 
-# Project headers
+# Intel PQoS
+find_library(PQOS_LIBRARY
+    NAMES pqos
+    PATHS
+        /home/arash/qpl-install/lib
+        /home/arash/qpl-install/lib64
+    REQUIRED
+)
+
+message(STATUS "PQoS library: ${PQOS_LIBRARY}")
+
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
-# Shared source files (exclude files that define main())
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/src/*.cpp"
 )
 
-# Benchmark source files
 file(GLOB BENCH_FILES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/bench/*.cpp"
 )
 
-message(STATUS "Shared source files:")
-foreach(file ${SRC_FILES})
-    message(STATUS "  ${file}")
-endforeach()
-
-message(STATUS "Benchmark files:")
-foreach(file ${BENCH_FILES})
-    message(STATUS "  ${file}")
-endforeach()
-
-# Build one executable per benchmark
 foreach(BENCH_FILE ${BENCH_FILES})
 
     get_filename_component(BENCH_NAME ${BENCH_FILE} NAME_WE)
@@ -50,7 +43,10 @@ foreach(BENCH_FILE ${BENCH_FILES})
     )
 
     target_link_libraries(${BENCH_NAME}_exec
-        PRIVATE QPL::qpl
+        PRIVATE
+            QPL::qpl
+            ${PQOS_LIBRARY}
     )
+    target_compile_options(crc_bench_exec PRIVATE -msse4.2)
 
 endforeach()
